@@ -1,10 +1,738 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>Mi página</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de Electrónica Digital</title>
+<meta name="description" content="Informe del proyecto de Electrónica Digital">
+<style>
+/* ============ TEMA ============ */
+:root{
+  --bg:#0b1120; --bg2:#111a2e; --card:#16213a; --line:#25335a;
+  --text:#e6ecff; --muted:#93a1c7; --accent:#22d3ee; --accent2:#a78bfa;
+  --ok:#34d399; --bad:#f87171; --warn:#fbbf24; --led-off:#3a2a2a;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+  --bg:#f5f7fc; --bg2:#ffffff; --card:#ffffff; --line:#d9e0f0;
+  --text:#14203d; --muted:#5a6a91; --accent:#0891b2; --accent2:#7c3aed;
+  --ok:#059669; --bad:#dc2626; --warn:#b45309; --led-off:#d8c9c9;
+  --shadow:0 10px 30px rgba(20,32,61,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;
+  background-image:radial-gradient(circle at 20% -10%,rgba(34,211,238,.10),transparent 40%),
+                   radial-gradient(circle at 90% 10%,rgba(167,139,250,.10),transparent 40%);
+  background-attachment:fixed;
+}
+h1,h2,h3{line-height:1.2;margin:0 0 .6em}
+h2{font-size:1.8rem;display:flex;align-items:center;gap:.6rem}
+h2 .num{
+  font-family:ui-monospace,Consolas,monospace;font-size:.9rem;color:var(--bg);
+  background:var(--accent);padding:.15rem .55rem;border-radius:6px;
+}
+h3{font-size:1.15rem;color:var(--accent)}
+p{margin:.2em 0 1em}
+a{color:var(--accent)}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+code{background:var(--bg2);border:1px solid var(--line);padding:.1rem .4rem;border-radius:5px;font-size:.9em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.2rem}
+
+/* ============ BARRA ============ */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200}
+header.nav{
+  position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex;align-items:center;gap:1rem;height:56px}
+.brand{font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+.nav a{
+  display:block;padding:.35rem .7rem;border-radius:8px;color:var(--muted);
+  text-decoration:none;font-size:.88rem;white-space:nowrap;
+}
+.nav a:hover{color:var(--text);background:var(--bg2)}
+.nav a.active{color:var(--bg);background:var(--accent)}
+.btn{
+  cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);
+  padding:.45rem .85rem;border-radius:9px;font:inherit;font-size:.9rem;transition:.15s;
+}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#04202a;border-color:var(--accent);font-weight:600}
+.btn.sm{padding:.25rem .6rem;font-size:.82rem}
+
+/* ============ HERO ============ */
+.hero{padding:4.5rem 0 3rem;text-align:center}
+.tag{
+  display:inline-block;border:1px solid var(--accent);color:var(--accent);
+  padding:.2rem .8rem;border-radius:999px;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:1rem 0 .5rem}
+.hero h1 em{
+  font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{color:var(--muted);max-width:640px;margin:0 auto 1.6rem;font-size:1.1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.6rem}
+.meta div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;text-align:left}
+.meta small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+
+/* ============ SECCIONES ============ */
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.grid{display:grid;gap:1.1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.stat{text-align:center}
+.stat b{display:block;font-size:2.1rem;color:var(--accent);font-family:ui-monospace,Consolas,monospace}
+.stat span{color:var(--muted);font-size:.9rem}
+.callout{
+  border-left:4px solid var(--accent2);background:var(--bg2);padding:.9rem 1.1rem;
+  border-radius:0 12px 12px 0;margin:1rem 0;
+}
+.callout.warn{border-color:var(--warn)}
+.callout.ok{border-color:var(--ok)}
+.placeholder-note{
+  font-size:.82rem;color:var(--warn);border:1px dashed var(--warn);
+  padding:.3rem .6rem;border-radius:8px;display:inline-block;margin-bottom:.8rem;
+}
+
+/* ============ TABLAS ============ */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--bg2);color:var(--accent);position:sticky;top:0;cursor:default}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--text)}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+tfoot td{font-weight:700;background:var(--bg2)}
+td.c,th.c{text-align:center}
+.truth td.hi{color:var(--ok);font-weight:700}
+.truth td.lo{color:var(--muted)}
+.truth tr.current{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+/* ============ LEDS / SWITCH ============ */
+.led{
+  width:26px;height:26px;border-radius:50%;background:var(--led-off);
+  border:2px solid var(--line);transition:.2s;display:inline-block;
+}
+.led.on{background:#ef4444;box-shadow:0 0 14px 4px rgba(239,68,68,.65);border-color:#fca5a5}
+.led.on.green{background:#22c55e;box-shadow:0 0 14px 4px rgba(34,197,94,.65);border-color:#86efac}
+.switch{position:relative;width:54px;height:28px;display:inline-block}
+.switch input{display:none}
+.switch .sl{
+  position:absolute;inset:0;background:var(--line);border-radius:999px;cursor:pointer;transition:.2s;
+}
+.switch .sl::after{
+  content:"";position:absolute;width:22px;height:22px;top:3px;left:3px;
+  background:#fff;border-radius:50%;transition:.2s;
+}
+.switch input:checked + .sl{background:var(--ok)}
+.switch input:checked + .sl::after{transform:translateX(26px)}
+.row{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+select,input[type=number],input[type=text],input[type=search]{
+  background:var(--bg2);color:var(--text);border:1px solid var(--line);
+  padding:.45rem .6rem;border-radius:9px;font:inherit;
+}
+label{font-size:.9rem;color:var(--muted)}
+.bits{display:flex;gap:1rem;justify-content:center;margin:1rem 0}
+.bits div{text-align:center;font-size:.75rem;color:var(--muted)}
+.readout{
+  font-family:ui-monospace,Consolas,monospace;font-size:1.3rem;text-align:center;
+  background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.5rem;
+}
+
+/* ============ TABS / ACORDEÓN ============ */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{
+  cursor:pointer;border:1px solid var(--line);background:var(--bg2);color:var(--muted);
+  padding:.45rem .9rem;border-radius:9px;font:inherit;
+}
+.tabs button.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.tabpane{display:none}
+.tabpane.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.8rem 1rem;margin-bottom:.7rem;
+}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{color:var(--accent);margin-bottom:.5rem}
+
+/* ============ FIGURAS ============ */
+figure{margin:1rem 0}
+figure svg{width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+figcaption{color:var(--muted);font-size:.85rem;text-align:center;margin-top:.4rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.ph{
+  aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;
+  color:var(--muted);font-size:.9rem;background:var(--bg2);cursor:pointer;transition:.2s;
+}
+.ph:hover{border-color:var(--accent);color:var(--accent)}
+.svg-text{fill:var(--text);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.svg-box{fill:var(--card);stroke:var(--accent);stroke-width:2}
+.svg-wire{stroke:var(--muted);stroke-width:2;fill:none}
+
+/* ============ MODAL ============ */
+#modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:300;padding:1rem;
+}
+#modal.open{display:grid}
+#modal .box{max-width:520px;width:100%}
+
+footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
+#totop{
+  position:fixed;right:1.2rem;bottom:1.2rem;display:none;z-index:150;
+}
+ol.refs li{margin-bottom:.4rem}
+
+@media (max-width:760px){.nav ul{display:none}}
+@media print{
+  header.nav,#progress,#totop,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  :root,[data-theme]{--bg:#fff;--bg2:#fff;--card:#fff;--text:#000;--muted:#444;--line:#bbb;--accent:#036;--accent2:#036}
+  section{break-inside:avoid-page}
+  .card{box-shadow:none}
+}
+</style>
 </head>
 <body>
-  <h1>¡Hola, mundo!</h1>
+<div id="progress"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">⚡ Electrónica<span>Digital</span></div>
+    <ul id="menu">
+      <li><a href="#intro">Intro</a></li>
+      <li><a href="#teoria">Teoría</a></li>
+      <li><a href="#materiales">Materiales</a></li>
+      <li><a href="#diseno">Diseño</a></li>
+      <li><a href="#simuladores">Simuladores</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+    </ul>
+    <button class="btn sm" id="themeBtn" title="Cambiar tema">🌙 / ☀️</button>
+  </div>
+</header>
+
+<!-- ============ PORTADA ============ -->
+<div class="wrap hero">
+  <span class="tag">Informe de proyecto</span>
+  <h1>Título del <em>proyecto digital</em></h1>
+  <p class="sub">Diseño, implementación y pruebas de un circuito digital con lógica combinacional y secuencial.</p>
+  <div class="row" style="justify-content:center">
+    <a class="btn primary" href="#simuladores">Probar simuladores</a>
+    <button class="btn noprint" onclick="window.print()">🖨️ Imprimir / PDF</button>
+  </div>
+  <div class="meta">
+    <div><small>Autor</small>Tu nombre</div>
+    <div><small>Asignatura</small>Electrónica Digital</div>
+    <div><small>Docente</small>Nombre del docente</div>
+    <div><small>Fecha</small><span id="fecha"></span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ============ 1. INTRODUCCIÓN ============ -->
+<section id="intro">
+  <h2><span class="num">01</span> Introducción</h2>
+  <span class="placeholder-note">✏️ Reemplaza todo el texto de ejemplo por el de tu proyecto</span>
+  <p>Este informe documenta el desarrollo de un proyecto de electrónica digital. Se describe el problema, el diseño propuesto, los componentes empleados y los resultados obtenidos durante las pruebas en simulación y en montaje físico.</p>
+
+  <div class="grid g3">
+    <div class="card stat"><b data-count="4">0</b><span>bits de resolución</span></div>
+    <div class="card stat"><b data-count="12">0</b><span>componentes</span></div>
+    <div class="card stat"><b data-count="5">0</b><span>voltios de alimentación</span></div>
+  </div>
+
+  <h3 style="margin-top:1.6rem">Objetivos</h3>
+  <div class="grid g2">
+    <div class="card">
+      <strong>Objetivo general</strong>
+      <p>Diseñar e implementar un circuito digital funcional aplicando los conceptos de lógica combinacional y secuencial.</p>
+    </div>
+    <div class="card">
+      <strong>Objetivos específicos</strong>
+      <ul>
+        <li>Simplificar funciones booleanas con mapas de Karnaugh.</li>
+        <li>Simular el circuito antes de montarlo.</li>
+        <li>Verificar el funcionamiento con tablas de verdad.</li>
+        <li>Documentar resultados y conclusiones.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. MARCO TEÓRICO ============ -->
+<section id="teoria">
+  <h2><span class="num">02</span> Marco teórico</h2>
+  <p>Selecciona un tema para ver su resumen:</p>
+  <div class="tabs" data-tabs>
+    <button class="active" data-pane="t1">Compuertas lógicas</button>
+    <button data-pane="t2">Álgebra de Boole</button>
+    <button data-pane="t3">Flip-flops</button>
+    <button data-pane="t4">Sistemas numéricos</button>
+  </div>
+  <div class="tabpane active" id="t1">
+    <div class="card">
+      <p>Las compuertas lógicas son los bloques básicos de los circuitos digitales. Cada una implementa una función booleana sobre una o más entradas binarias.</p>
+      <ul>
+        <li><b>AND:</b> salida en 1 solo si todas las entradas son 1.</li>
+        <li><b>OR:</b> salida en 1 si al menos una entrada es 1.</li>
+        <li><b>NOT:</b> invierte la entrada.</li>
+        <li><b>NAND / NOR:</b> son AND / OR negadas, y son compuertas universales.</li>
+        <li><b>XOR:</b> salida en 1 si las entradas son distintas.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tabpane" id="t2">
+    <div class="card">
+      <p>El álgebra de Boole permite simplificar expresiones lógicas. Algunas identidades clave:</p>
+      <ul class="mono">
+        <li>A + 0 = A &nbsp;&nbsp;|&nbsp;&nbsp; A · 1 = A</li>
+        <li>A + A' = 1 &nbsp;|&nbsp;&nbsp; A · A' = 0</li>
+        <li>(A·B)' = A' + B' &nbsp;&nbsp;(De Morgan)</li>
+        <li>(A+B)' = A' · B' &nbsp;&nbsp;(De Morgan)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tabpane" id="t3">
+    <div class="card">
+      <p>Un flip-flop es un elemento de memoria de 1 bit sincronizado por una señal de reloj. Los tipos más comunes son SR, D, JK y T. En este proyecto el flip-flop JK (con J = K = 1) funciona como divisor de frecuencia: conmuta en cada flanco de reloj.</p>
+      <div class="callout">Encadenar flip-flops T permite construir un contador asíncrono binario.</div>
+    </div>
+  </div>
+  <div class="tabpane" id="t4">
+    <div class="card">
+      <p>Convierte un número decimal (0–255) a otras bases:</p>
+      <div class="row">
+        <label>Decimal <input type="number" id="dec" min="0" max="255" value="10" style="width:90px"></label>
+      </div>
+      <div class="grid g3" style="margin-top:.8rem">
+        <div class="readout" id="o-bin">—</div>
+        <div class="readout" id="o-oct">—</div>
+        <div class="readout" id="o-hex">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. MATERIALES ============ -->
+<section id="materiales">
+  <h2><span class="num">03</span> Materiales y costos</h2>
+  <div class="row noprint" style="margin-bottom:.8rem">
+    <input type="search" id="filtro" placeholder="🔍 Filtrar componentes…">
+    <small style="color:var(--muted)">Haz clic en un encabezado para ordenar.</small>
+  </div>
+  <div class="tablewrap">
+    <table id="bom">
+      <thead>
+        <tr>
+          <th class="sortable" data-k="0">Componente ↕</th>
+          <th class="sortable" data-k="1">Descripción ↕</th>
+          <th class="sortable c" data-k="2">Cant. ↕</th>
+          <th class="sortable c" data-k="3">Precio unit. ($) ↕</th>
+          <th class="c">Subtotal ($)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>74LS08</td><td>4 compuertas AND</td><td class="c">1</td><td class="c">0.80</td><td class="c sub"></td></tr>
+        <tr><td>74LS32</td><td>4 compuertas OR</td><td class="c">1</td><td class="c">0.80</td><td class="c sub"></td></tr>
+        <tr><td>74LS04</td><td>6 inversores</td><td class="c">1</td><td class="c">0.70</td><td class="c sub"></td></tr>
+        <tr><td>74LS76</td><td>Doble flip-flop JK</td><td class="c">2</td><td class="c">1.20</td><td class="c sub"></td></tr>
+        <tr><td>LED rojo</td><td>5 mm, Vf ≈ 2 V</td><td class="c">4</td><td class="c">0.10</td><td class="c sub"></td></tr>
+        <tr><td>Resistencia 330 Ω</td><td>1/4 W, 5 %</td><td class="c">4</td><td class="c">0.03</td><td class="c sub"></td></tr>
+        <tr><td>Pulsador</td><td>Normalmente abierto</td><td class="c">1</td><td class="c">0.25</td><td class="c sub"></td></tr>
+        <tr><td>Protoboard</td><td>830 puntos</td><td class="c">1</td><td class="c">4.50</td><td class="c sub"></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">Total</td><td class="c" id="tot-q">0</td><td></td><td class="c" id="tot-p">0.00</td></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 4. DISEÑO ============ -->
+<section id="diseno">
+  <h2><span class="num">04</span> Diseño del circuito</h2>
+  <figure>
+    <svg viewBox="0 0 900 260" role="img" aria-label="Diagrama de bloques">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+      <rect class="svg-box" x="20"  y="90" width="140" height="70" rx="12"/>
+      <text class="svg-text" x="90"  y="130" text-anchor="middle">Reloj / Pulso</text>
+      <rect class="svg-box" x="230" y="90" width="150" height="70" rx="12"/>
+      <text class="svg-text" x="305" y="122" text-anchor="middle">Contador</text>
+      <text class="svg-text" x="305" y="142" text-anchor="middle">JK ×4</text>
+      <rect class="svg-box" x="450" y="90" width="150" height="70" rx="12"/>
+      <text class="svg-text" x="525" y="122" text-anchor="middle">Lógica</text>
+      <text class="svg-text" x="525" y="142" text-anchor="middle">combinacional</text>
+      <rect class="svg-box" x="670" y="90" width="150" height="70" rx="12"/>
+      <text class="svg-text" x="745" y="122" text-anchor="middle">Salida</text>
+      <text class="svg-text" x="745" y="142" text-anchor="middle">LEDs</text>
+      <path class="svg-wire" d="M160 125 H230" marker-end="url(#arr)"/>
+      <path class="svg-wire" d="M380 125 H450" marker-end="url(#arr)"/>
+      <path class="svg-wire" d="M600 125 H670" marker-end="url(#arr)"/>
+      <rect class="svg-box" x="340" y="10" width="120" height="44" rx="10" style="stroke:var(--accent2)"/>
+      <text class="svg-text" x="400" y="37" text-anchor="middle">Fuente 5 V</text>
+      <path class="svg-wire" d="M400 54 V80 H305 V90" marker-end="url(#arr)"/>
+      <path class="svg-wire" d="M400 54 V80 H525 V90" marker-end="url(#arr)"/>
+    </svg>
+    <figcaption>Figura 1. Diagrama de bloques del sistema.</figcaption>
+  </figure>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Función booleana</h3>
+      <p>Tras simplificar con Karnaugh se obtiene:</p>
+      <div class="readout">F = A·B' + A'·C</div>
+      <p style="margin-top:.8rem">Ingresa valores para evaluarla:</p>
+      <div class="row">
+        <label>A <span class="switch"><input type="checkbox" id="fa"><span class="sl"></span></span></label>
+        <label>B <span class="switch"><input type="checkbox" id="fb"><span class="sl"></span></span></label>
+        <label>C <span class="switch"><input type="checkbox" id="fc"><span class="sl"></span></span></label>
+        <span style="margin-left:auto">F = <span class="led green" id="fled"></span></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Cálculo de resistencia para LED</h3>
+      <div class="row">
+        <label>Vcc (V) <input type="number" id="rv" value="5" step="0.1" style="width:80px"></label>
+        <label>Vf (V) <input type="number" id="rf" value="2" step="0.1" style="width:80px"></label>
+        <label>I (mA) <input type="number" id="ri" value="15" step="1" style="width:80px"></label>
+      </div>
+      <div class="grid g2" style="margin-top:.8rem">
+        <div class="readout" id="rr">—</div>
+        <div class="readout" id="rs">—</div>
+      </div>
+      <small style="color:var(--muted)">R = (Vcc − Vf) / I &nbsp;·&nbsp; Se sugiere el valor comercial E12 más cercano por encima.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SIMULADORES ============ -->
+<section id="simuladores">
+  <h2><span class="num">05</span> Simuladores interactivos</h2>
+  <div class="grid g2">
+    <!-- Compuertas -->
+    <div class="card">
+      <h3>Compuerta lógica y tabla de verdad</h3>
+      <div class="row">
+        <label>Compuerta
+          <select id="gate">
+            <option>AND</option><option>OR</option><option>NAND</option>
+            <option>NOR</option><option>XOR</option><option>XNOR</option>
+          </select>
+        </label>
+        <label>A <span class="switch"><input type="checkbox" id="ga"><span class="sl"></span></span></label>
+        <label>B <span class="switch"><input type="checkbox" id="gb"><span class="sl"></span></span></label>
+        <span style="margin-left:auto">Y = <span class="led" id="gled"></span></span>
+      </div>
+      <div class="tablewrap" style="margin-top:1rem">
+        <table class="truth" id="gtable">
+          <thead><tr><th class="c">A</th><th class="c">B</th><th class="c">Y</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Contador -->
+    <div class="card">
+      <h3>Contador binario de 4 bits</h3>
+      <div class="bits" id="cbits"></div>
+      <div class="grid g3">
+        <div class="readout" id="cbin">0000</div>
+        <div class="readout" id="cdec">0</div>
+        <div class="readout" id="chex">0x0</div>
+      </div>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn primary" id="cclk">⏱ Pulso de reloj</button>
+        <button class="btn" id="cauto">▶ Auto</button>
+        <button class="btn" id="crst">↺ Reset</button>
+        <label>Velocidad
+          <select id="cspd"><option value="1000">1 Hz</option><option value="500" selected>2 Hz</option><option value="200">5 Hz</option></select>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. RESULTADOS ============ -->
+<section id="resultados">
+  <h2><span class="num">06</span> Resultados y pruebas</h2>
+  <div class="tabs" data-tabs>
+    <button class="active" data-pane="r1">Simulación</button>
+    <button data-pane="r2">Montaje físico</button>
+    <button data-pane="r3">Mediciones</button>
+  </div>
+  <div class="tabpane active" id="r1">
+    <div class="card">
+      <p>Aquí describe los resultados de la simulación (Proteus, Multisim, Logisim, Tinkercad…).</p>
+      <div class="gallery">
+        <div class="ph" data-modal="Captura de simulación 1">📷 Captura 1</div>
+        <div class="ph" data-modal="Captura de simulación 2">📷 Captura 2</div>
+        <div class="ph" data-modal="Captura de simulación 3">📷 Captura 3</div>
+      </div>
+      <small style="color:var(--muted)">Para poner tus imágenes: sube los archivos al repo y cambia cada recuadro por <code>&lt;img src="foto.jpg"&gt;</code>.</small>
+    </div>
+  </div>
+  <div class="tabpane" id="r2">
+    <div class="card">
+      <p>Describe el montaje en protoboard y las dificultades encontradas.</p>
+      <div class="gallery">
+        <div class="ph" data-modal="Foto del montaje">🔧 Foto montaje</div>
+        <div class="ph" data-modal="Foto de las pruebas">💡 Foto pruebas</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabpane" id="r3">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Punto de prueba</th><th class="c">Esperado (V)</th><th class="c">Medido (V)</th><th class="c">Error (%)</th></tr></thead>
+        <tbody id="meas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2rem">Problemas encontrados</h3>
+  <details>
+    <summary>El contador no cambia de estado</summary>
+    <p>Posible causa: pines de J y K sin conectar a nivel alto. Solución: conectar ambas entradas a Vcc.</p>
+  </details>
+  <details>
+    <summary>LEDs con brillo irregular</summary>
+    <p>Posible causa: resistencias de distinto valor. Solución: usar el mismo valor en las cuatro salidas.</p>
+  </details>
+  <details>
+    <summary>Rebotes en el pulsador</summary>
+    <p>El pulsador genera varios pulsos por cada pulsación. Solución: circuito antirrebote con un flip-flop SR o un condensador.</p>
+  </details>
+</section>
+
+<!-- ============ 7. CONCLUSIONES ============ -->
+<section id="conclusiones">
+  <h2><span class="num">07</span> Conclusiones</h2>
+  <div class="callout ok">Se cumplió el objetivo general: el circuito funcionó según lo esperado en simulación y en montaje.</div>
+  <ul>
+    <li>La simplificación booleana redujo la cantidad de compuertas necesarias.</li>
+    <li>La simulación previa evitó errores en el montaje físico.</li>
+    <li>Las diferencias entre valores teóricos y medidos se explican por las tolerancias de los componentes.</li>
+  </ul>
+  <div class="callout warn"><b>Trabajo futuro:</b> añadir un display de 7 segmentos y un decodificador BCD.</div>
+
+  <h3 style="margin-top:2rem">Referencias</h3>
+  <ol class="refs">
+    <li>Floyd, T. L. <i>Fundamentos de sistemas digitales</i>. Pearson.</li>
+    <li>Mano, M. M. <i>Diseño digital</i>. Pearson.</li>
+    <li>Hoja de datos 74LS76 — Texas Instruments.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Informe de Electrónica Digital · <span id="year"></span> · Hecho con HTML, CSS y JavaScript puros</div>
+</footer>
+
+<button class="btn primary" id="totop" onclick="window.scrollTo({top:0})">↑</button>
+
+<div id="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="card box">
+    <h3 id="mtitle">Imagen</h3>
+    <p>Aquí aparecerá tu imagen ampliada. Sustituye este recuadro por una etiqueta <code>&lt;img&gt;</code>.</p>
+    <button class="btn" onclick="document.getElementById('modal').classList.remove('open')">Cerrar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  /* ---------- Tema ---------- */
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('tema'); if(t) root.dataset.theme=t;}catch(e){}
+  $('#themeBtn').onclick=()=>{
+    const n=root.dataset.theme==='dark'?'light':'dark';
+    root.dataset.theme=n;
+    try{localStorage.setItem('tema',n);}catch(e){}
+  };
+
+  /* ---------- Fechas ---------- */
+  $('#fecha').textContent=new Date().toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'});
+  $('#year').textContent=new Date().getFullYear();
+
+  /* ---------- Progreso y volver arriba ---------- */
+  const bar=$('#progress'), top=$('#totop');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    top.style.display=h.scrollTop>500?'block':'none';
+  },{passive:true});
+
+  /* ---------- Menú activo ---------- */
+  const links=$$('#menu a');
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  $$('section[id]').forEach(s=>io.observe(s));
+
+  /* ---------- Contadores animados ---------- */
+  const cio=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target, end=+el.dataset.count; let n=0;
+      const id=setInterval(()=>{n++; el.textContent=n; if(n>=end) clearInterval(id);},900/end);
+      cio.unobserve(el);
+    });
+  });
+  $$('[data-count]').forEach(el=>cio.observe(el));
+
+  /* ---------- Tabs ---------- */
+  $$('[data-tabs]').forEach(tabs=>{
+    $$('button',tabs).forEach(b=>b.onclick=()=>{
+      $$('button',tabs).forEach(x=>x.classList.toggle('active',x===b));
+      let sib=tabs.nextElementSibling;
+      while(sib && sib.classList.contains('tabpane')){
+        sib.classList.toggle('active',sib.id===b.dataset.pane);
+        sib=sib.nextElementSibling;
+      }
+    });
+  });
+
+  /* ---------- Conversor numérico ---------- */
+  const dec=$('#dec');
+  function conv(){
+    let v=Math.max(0,Math.min(255,parseInt(dec.value)||0));
+    $('#o-bin').textContent='BIN '+v.toString(2).padStart(8,'0');
+    $('#o-oct').textContent='OCT '+v.toString(8);
+    $('#o-hex').textContent='HEX '+v.toString(16).toUpperCase().padStart(2,'0');
+  }
+  dec.oninput=conv; conv();
+
+  /* ---------- Tabla de materiales ---------- */
+  const tb=$('#bom tbody');
+  function totals(){
+    let q=0,p=0;
+    $$('tr',tb).forEach(tr=>{
+      const c=tr.cells, qty=+c[2].textContent, pr=+c[3].textContent, s=qty*pr;
+      c[4].textContent=s.toFixed(2);
+      if(tr.style.display!=='none'){q+=qty;p+=s;}
+    });
+    $('#tot-q').textContent=q; $('#tot-p').textContent=p.toFixed(2);
+  }
+  totals();
+  $('#filtro').oninput=e=>{
+    const t=e.target.value.toLowerCase();
+    $$('tr',tb).forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(t)?'':'none');
+    totals();
+  };
+  let dir=1;
+  $$('th.sortable').forEach(th=>th.onclick=()=>{
+    const k=+th.dataset.k; dir*=-1;
+    const rows=$$('tr',tb).sort((a,b)=>{
+      const x=a.cells[k].textContent, y=b.cells[k].textContent;
+      const nx=parseFloat(x), ny=parseFloat(y);
+      return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;
+    });
+    rows.forEach(r=>tb.appendChild(r));
+  });
+
+  /* ---------- Función F = A·B' + A'·C ---------- */
+  const fa=$('#fa'),fb=$('#fb'),fc=$('#fc'),fled=$('#fled');
+  function f(){
+    const A=fa.checked,B=fb.checked,C=fc.checked;
+    fled.classList.toggle('on',(A&&!B)||(!A&&C));
+  }
+  [fa,fb,fc].forEach(x=>x.onchange=f); f();
+
+  /* ---------- Resistencia LED ---------- */
+  const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+  function resist(){
+    const v=+$('#rv').value, vf=+$('#rf').value, i=(+$('#ri').value)/1000;
+    if(!(v>vf)||!(i>0)){ $('#rr').textContent='Datos inválidos'; $('#rs').textContent='—'; return; }
+    const r=(v-vf)/i;
+    let dec=Math.pow(10,Math.floor(Math.log10(r))), best=null;
+    for(const d of [dec,dec*10]) for(const m of E12){ if(m*d>=r && (best===null||m*d<best)) best=m*d; }
+    const fmt=x=>x>=1000?(x/1000).toFixed(2).replace(/\.?0+$/,'')+' kΩ':Math.round(x)+' Ω';
+    $('#rr').textContent='R = '+r.toFixed(1)+' Ω';
+    $('#rs').textContent='E12: '+fmt(best);
+  }
+  ['#rv','#rf','#ri'].forEach(s=>$(s).oninput=resist); resist();
+
+  /* ---------- Compuertas ---------- */
+  const fn={
+    AND:(a,b)=>a&b, OR:(a,b)=>a|b, NAND:(a,b)=>+!(a&b),
+    NOR:(a,b)=>+!(a|b), XOR:(a,b)=>a^b, XNOR:(a,b)=>+!(a^b)
+  };
+  const gate=$('#gate'),ga=$('#ga'),gb=$('#gb'),gled=$('#gled'),gtb=$('#gtable tbody');
+  function gates(){
+    const g=fn[gate.value], A=+ga.checked, B=+gb.checked;
+    gled.classList.toggle('on',!!g(A,B));
+    gtb.innerHTML='';
+    for(let a=0;a<2;a++)for(let b=0;b<2;b++){
+      const y=g(a,b), tr=document.createElement('tr');
+      tr.innerHTML=`<td class="c">${a}</td><td class="c">${b}</td><td class="c ${y?'hi':'lo'}">${y}</td>`;
+      if(a===A&&b===B) tr.className='current';
+      gtb.appendChild(tr);
+    }
+  }
+  [gate,ga,gb].forEach(x=>x.onchange=gates); gates();
+
+  /* ---------- Contador 4 bits ---------- */
+  let count=0, timer=null;
+  const cb=$('#cbits');
+  for(let i=3;i>=0;i--){
+    const d=document.createElement('div');
+    d.innerHTML=`<span class="led" id="cl${i}"></span><br>Q${i}`;
+    cb.appendChild(d);
+  }
+  function showC(){
+    for(let i=0;i<4;i++) $('#cl'+i).classList.toggle('on',!!(count>>i&1));
+    $('#cbin').textContent=count.toString(2).padStart(4,'0');
+    $('#cdec').textContent=count;
+    $('#chex').textContent='0x'+count.toString(16).toUpperCase();
+  }
+  const tick=()=>{count=(count+1)&15; showC();};
+  $('#cclk').onclick=tick;
+  $('#crst').onclick=()=>{count=0;showC();};
+  function auto(){
+    if(timer){clearInterval(timer);timer=null;$('#cauto').textContent='▶ Auto';return;}
+    timer=setInterval(tick,+$('#cspd').value);
+    $('#cauto').textContent='⏸ Pausa';
+  }
+  $('#cauto').onclick=auto;
+  $('#cspd').onchange=()=>{ if(timer){clearInterval(timer);timer=setInterval(tick,+$('#cspd').value);} };
+  showC();
+
+  /* ---------- Mediciones ---------- */
+  const data=[['Vcc (alimentación)',5.00,4.97],['Salida Q0 (nivel alto)',3.40,3.31],['Salida Q3 (nivel alto)',3.40,3.28],['Caída en LED',2.00,1.93],['Entrada J/K',5.00,4.95]];
+  $('#meas').innerHTML=data.map(([n,e,m])=>{
+    const err=Math.abs(m-e)/e*100;
+    return `<tr><td>${n}</td><td class="c">${e.toFixed(2)}</td><td class="c">${m.toFixed(2)}</td><td class="c" style="color:${err<3?'var(--ok)':'var(--warn)'}">${err.toFixed(1)}</td></tr>`;
+  }).join('');
+
+  /* ---------- Modal ---------- */
+  $$('[data-modal]').forEach(el=>el.onclick=()=>{
+    $('#mtitle').textContent=el.dataset.modal;
+    $('#modal').classList.add('open');
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open');});
+})();
+</script>
 </body>
 </html>
