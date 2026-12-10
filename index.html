@@ -71,6 +71,9 @@ h2.wide{max-width:34ch}
 .card .ic{width:26px;height:26px;stroke:var(--teal-d);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
 .card.tall{position:relative}
 .card.tall .ic{position:absolute;top:1.2rem;left:1.3rem}
+.card.hw{padding:0;overflow:hidden}
+.card.hw img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#cfdde1}
+.card.hw .body{padding:1.1rem 1.3rem 1.3rem}
 .hover-up{transition:transform .2s, box-shadow .2s}
 .hover-up:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,34,51,.14)}
 
@@ -372,22 +375,13 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
     <span class="eyebrow rv">Hardware</span>
     <h2 class="wide rv">Seis componentes alrededor de la FPGA</h2>
     <div class="cards c3">
-      <div class="card hover-up rv"><span class="tag">Control</span><h3>FPGA Cyclone IV EP4CE6</h3><p>Waveshare · reloj de 50 MHz</p></div>
-      <div class="card hover-up rv"><span class="tag">I2C 0x48</span><h3>ADC ADS1115</h3><p>16 bits · ±4.096 V · 128 muestras/s</p></div>
-      <div class="card hover-up rv"><span class="tag">Analógica</span><h3>Sonda de pH</h3><p>Entra al canal A0 del ADC</p></div>
-      <div class="card hover-up rv"><span class="tag">Digital</span><h3>Sensor de turbidez</h3><p>Comparador con umbral ajustable</p></div>
-      <div class="card hover-up rv"><span class="tag">I2C 0x27</span><h3>LCD 16×2</h3><p>HD44780 con adaptador PCF8574</p></div>
-      <div class="card hover-up rv"><span class="tag">UART</span><h3>HC-06</h3><p>Bluetooth · 9600 baudios, 8N1</p></div>
+      <div class="card hw hover-up rv"><img src="comps/fpga.jpeg" alt="FPGA Cyclone IV EP4CE6" loading="lazy"><div class="body"><span class="tag">Control</span><h3>FPGA Cyclone IV EP4CE6</h3><p>Waveshare · reloj de 50 MHz</p></div></div>
+      <div class="card hw hover-up rv"><img src="comps/adc.jpeg" alt="Módulo ADC ADS1115" loading="lazy"><div class="body"><span class="tag">I2C 0x48</span><h3>ADC ADS1115</h3><p>16 bits · ±4.096 V · 128 muestras/s</p></div></div>
+      <div class="card hw hover-up rv"><img src="comps/sonda_ph.jpeg" alt="Sonda de pH" loading="lazy"><div class="body"><span class="tag">Analógica</span><h3>Sonda de pH</h3><p>Entra al canal A0 del ADC</p></div></div>
+      <div class="card hw hover-up rv"><img src="comps/turbidez.jpeg" alt="Sensor de turbidez" loading="lazy"><div class="body"><span class="tag">Digital</span><h3>Sensor de turbidez</h3><p>Comparador con umbral ajustable</p></div></div>
+      <div class="card hw hover-up rv"><img src="comps/lcd.jpeg" alt="Pantalla LCD 16×2" loading="lazy"><div class="body"><span class="tag">I2C 0x27</span><h3>LCD 16×2</h3><p>HD44780 con adaptador PCF8574</p></div></div>
+      <div class="card hw hover-up rv"><img src="comps/hc06.jpeg" alt="Módulo Bluetooth HC-06" loading="lazy"><div class="body"><span class="tag">UART</span><h3>HC-06</h3><p>Bluetooth · 9600 baudios, 8N1</p></div></div>
     </div>
-    <!-- FOTO DE LOS COMPONENTES: reemplaza el div .ph por <img src="pics/componentes.jpg" alt="Componentes del medidor" style="width:100%;border-radius:14px"> -->
-    <figure class="rv">
-      <div class="ph wide">
-        <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
-        Espacio para la foto de los componentes
-        <small>Reemplázalo por tu imagen</small></div>
-      </div>
-      <figcaption>Componentes utilizados en el prototipo.</figcaption>
-    </figure>
   </div>
 </section>
 
