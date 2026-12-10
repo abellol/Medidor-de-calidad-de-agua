@@ -460,7 +460,6 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
     <h2 class="wide rv">pH con calibración de dos puntos</h2>
     <div class="calib-text rv">
       <p>La calibración de dos puntos permite que el sistema convierta la lectura cruda del ADC en un valor de pH confiable. Se mide la sonda en dos soluciones buffer de pH conocido, una neutra (pH 7) y una ácida (pH 4), y se guarda la lectura del ADC de cada una. Con esos dos puntos se define una recta que relaciona las cuentas del ADC con el pH, y cualquier medición posterior se ubica sobre esa recta.</p>
-      <p>Texto de prueba: aquí puedes describir cómo hicieron la calibración, qué soluciones usaron, cuánto tiempo estabilizaron la sonda y con qué frecuencia conviene repetirla.</p>
     </div>
     <div class="steps">
       <div class="step rv">
@@ -505,6 +504,8 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
         <div class="term" id="term"></div>
         <p class="note">Una línea de 33 bytes por medición; «M» pide una nueva.</p>
         <button class="btn sm solid" id="sendM" style="margin-top:.4rem">Enviar «M» (nueva medición)</button>
+        <div class="out-title" style="margin-top:1.6rem">App de escritorio</div>
+        <p class="note" style="margin-top:0">En el computador, una aplicación se conecta al HC-06 por su dirección MAC, recibe estas líneas y muestra el pH, si el agua está turbia y si es potable, junto con el historial de datos recibidos.</p>
       </div>
     </div>
   </div>
@@ -515,7 +516,7 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
   <div class="wrap">
     <span class="eyebrow rv">Resultados</span>
     <h2 class="rv">Resultados del prototipo</h2>
-    <p class="lead rv">Texto de prueba: describe aquí lo que se obtuvo al probar el medidor con muestras de agua.</p>
+    <p class="lead rv">Probamos el medidor con una muestra de agua y el sistema completó el ciclo de medición sin errores. La pantalla LCD mostró un pH de 6.94, el sensor de turbidez indicó agua clara y el sistema clasificó la muestra como potable. La misma medición llegó por Bluetooth a una aplicación en el computador, con las líneas pH=06.94, TURB=0, ADS=OK y LCD=OK, que confirman que el ADC y la pantalla respondieron correctamente. Entre mediciones consecutivas el valor cambió apenas una centésima (6.94 y 6.95), lo que muestra una lectura estable.</p>
 
     <div class="gal">
       <figure class="rv"><img src="pics/montaje.jpeg" alt="Montaje del medidor de calidad de agua" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block"><figcaption>Montaje del medidor.</figcaption></figure>
