@@ -144,6 +144,9 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .stat span{font-size:.78rem;color:var(--muted)}
 
 /* ---------- ph ---------- */
+.calib-text{max-width:760px;margin-top:1.4rem}
+.calib-text p{margin-bottom:.9rem;color:#2c4552}
+
 .formula{
   background:var(--card);border-radius:10px;padding:.9rem 1.2rem;font:.88rem var(--mono);color:#1b3a47;
   margin-top:1.4rem;overflow-x:auto;white-space:nowrap;
@@ -151,7 +154,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .calc{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;margin-top:1.2rem}
 .calc .box{background:var(--card);border-radius:12px;padding:1.1rem 1.2rem}
 .calc label{display:block;font-size:.8rem;color:var(--muted);margin:.5rem 0 .2rem}
-.calc input[type=number]{width:100%;padding:.45rem .6rem;border:1px solid #9bb3bd;border-radius:8px;font:.95rem var(--mono);background:#fff}
+.calc input[type=number]{width:100%;background:#eef3f4;color:#3d5563;padding:.45rem .6rem;border:1px solid #9bb3bd;border-radius:8px;font:.95rem var(--mono);background:#fff}
 .big-ph{font:700 2.6rem var(--head);color:var(--teal-d)}
 .big-ph small{font:400 .8rem var(--mono);color:var(--muted);display:block}
 svg.plot{width:100%;height:auto;background:#fff;border-radius:10px;margin-top:.6rem}
@@ -461,7 +464,10 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
   <div class="wrap">
     <span class="eyebrow rv">Cálculo del pH</span>
     <h2 class="wide rv">pH con calibración de dos puntos</h2>
-    <div class="formula rv">pH·100 = 700 + (RAW_PH7 − raw)·300 / (RAW_PH4 − RAW_PH7)</div>
+    <div class="calib-text rv">
+      <p>La calibración de dos puntos permite que el sistema convierta la lectura cruda del ADC en un valor de pH confiable. Se mide la sonda en dos soluciones buffer de pH conocido, una neutra (pH 7) y una ácida (pH 4), y se guarda la lectura del ADC de cada una. Con esos dos puntos se define una recta que relaciona las cuentas del ADC con el pH, y cualquier medición posterior se ubica sobre esa recta.</p>
+      <p>Texto de prueba: aquí puedes describir cómo hicieron la calibración, qué soluciones usaron, cuánto tiempo estabilizaron la sonda y con qué frecuencia conviene repetirla.</p>
+    </div>
     <div class="steps">
       <div class="step rv">
         <div class="t"><i>1</i>Sonda en buffer pH 7 → RAW_PH7</div>
@@ -474,16 +480,16 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
     </div>
     <div class="calc rv">
       <div class="box">
-        <strong>Calculadora</strong>
-        <label>RAW_PH7 (cuentas en buffer pH 7)</label><input type="number" id="r7" value="13000">
-        <label>RAW_PH4 (cuentas en buffer pH 4)</label><input type="number" id="r4" value="15400">
-        <label>raw (lectura actual): <b id="rawv" style="font-family:var(--mono)">13000</b></label>
-        <input type="range" id="raw" min="9000" max="18000" step="1" value="13000" style="width:100%;accent-color:#0e6b7e">
-        <p class="note">Valores de ejemplo: reemplázalos por los RAW de tu calibración.</p>
+        <strong>Calibración fija</strong>
+        <label>RAW_PH7 (cuentas en buffer pH 7)</label><input type="number" id="r7" value="19968" readonly>
+        <label>RAW_PH4 (cuentas en buffer pH 4)</label><input type="number" id="r4" value="24288" readonly>
+        <label>raw (lectura del ADC, 9888 – 30048): <b id="rawv" style="font-family:var(--mono)">19968</b></label>
+        <input type="range" id="raw" min="9888" max="30048" step="1" value="19968" style="width:100%;accent-color:#0e6b7e">
+        <p class="note">Tabla de calibración: de pH 0 (30048) a pH 14 (9888). El punto naranja recorre la recta.</p>
       </div>
       <div class="box">
         <div class="big-ph" id="phout">7.00<small id="ph100">pH·100 = 700</small></div>
-        <svg class="plot" id="plot" viewBox="0 0 400 180"></svg>
+        <svg class="plot" id="plot" viewBox="0 0 400 200"></svg>
       </div>
     </div>
   </div>
@@ -645,25 +651,32 @@ function phCalc(raw,r7,r4){
   if(r4===r7)return NaN;
   return Math.trunc(700+Math.trunc((r7-raw)*300/(r4-r7)));
 }
-function drawPlot(r7,r4,raw,val){
-  const svg=$('#plot'),W=400,H=180,m=26;
-  const lo=Math.min(r7,r4)-2000,hi=Math.max(r7,r4)+2000;
-  const X=v=>m+(v-lo)/(hi-lo)*(W-2*m);
-  const Y=p=>H-m-(p/1400)*(H-2*m);
-  const p0=phCalc(lo,r7,r4),p1=phCalc(hi,r7,r4);
-  let s='<line x1="'+m+'" y1="'+(H-m)+'" x2="'+(W-m)+'" y2="'+(H-m)+'" stroke="#9bb3bd"/>';
-  s+='<line x1="'+m+'" y1="'+m+'" x2="'+m+'" y2="'+(H-m)+'" stroke="#9bb3bd"/>';
-  s+='<line x1="'+X(lo)+'" y1="'+Y(Math.max(0,Math.min(1400,p0)))+'" x2="'+X(hi)+'" y2="'+Y(Math.max(0,Math.min(1400,p1)))+'" stroke="#0e6b7e" stroke-width="2.5"/>';
-  [[r7,700,'pH 7'],[r4,400,'pH 4']].forEach(a=>{
-    s+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="5" fill="#3fc7d8" stroke="#0e6b7e" stroke-width="2"/>';
-    s+='<text x="'+(X(a[0])+8)+'" y="'+(Y(a[1])-8)+'" font-size="11" font-family="JetBrains Mono,monospace" fill="#0e6b7e">'+a[2]+'</text>';
+const TABLA=[[0,30048],[1,28608],[2,27168],[3,25728],[4,24288],[5,22848],[6,21408],[7,19968],[8,18528],[9,17088],[10,15648],[11,14208],[12,12768],[13,11328],[14,9888]];
+function drawPlot(raw,val){
+  const svg=$('#plot'),W=400,H=200,ml=44,mr=14,mt=14,mb=30;
+  const xlo=9888,xhi=30048;
+  const X=v=>ml+(v-xlo)/(xhi-xlo)*(W-ml-mr);
+  const Y=p=>mt+(1400-p)/1400*(H-mt-mb);
+  const F='font-family="JetBrains Mono,monospace" font-size="9" fill="#5c7480"';
+  let s='';
+  [0,7,14].forEach(p=>{
+    s+=`<line x1="${ml}" y1="${Y(p*100)}" x2="${W-mr}" y2="${Y(p*100)}" stroke="#d3e0e4" stroke-dasharray="3 4"/>`;
+    s+=`<text x="${ml-5}" y="${Y(p*100)+3}" text-anchor="end" ${F}>pH ${p}</text>`;
   });
-  if(isFinite(val)){
-    const yy=Y(Math.max(0,Math.min(1400,val)));
-    s+='<circle cx="'+X(raw)+'" cy="'+yy+'" r="6" fill="#e0884a"/>';
-  }
-  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="#5c7480">raw (cuentas)</text>';
-  s+='<text x="8" y="'+(m-8)+'" font-size="10" fill="#5c7480">pH·100</text>';
+  [9888,19968,30048].forEach(x=>{
+    s+=`<line x1="${X(x)}" y1="${H-mb}" x2="${X(x)}" y2="${H-mb+4}" stroke="#9bb3bd"/>`;
+    s+=`<text x="${X(x)}" y="${H-mb+14}" text-anchor="${x===9888?'start':x===30048?'end':'middle'}" ${F}>${x}</text>`;
+  });
+  s+=`<line x1="${ml}" y1="${H-mb}" x2="${W-mr}" y2="${H-mb}" stroke="#9bb3bd"/>`;
+  s+=`<line x1="${ml}" y1="${mt}" x2="${ml}" y2="${H-mb}" stroke="#9bb3bd"/>`;
+  s+=`<polyline fill="none" stroke="#0e6b7e" stroke-width="2.5" points="${TABLA.map(t=>X(t[1])+','+Y(t[0]*100)).join(' ')}"/>`;
+  TABLA.forEach(t=>{
+    const k=t[0]===7||t[0]===4;
+    s+=`<circle cx="${X(t[1])}" cy="${Y(t[0]*100)}" r="${k?4.5:2.6}" fill="${k?'#3fc7d8':'#fff'}" stroke="#0e6b7e" stroke-width="${k?2:1.5}"/>`;
+    if(k) s+=`<text x="${X(t[1])+7}" y="${Y(t[0]*100)-7}" font-size="10" font-family="JetBrains Mono,monospace" fill="#0e6b7e">pH ${t[0]}</text>`;
+  });
+  if(isFinite(val)) s+=`<circle cx="${X(raw)}" cy="${Y(val)}" r="6" fill="#e0884a" stroke="#fff" stroke-width="2"/>`;
+  s+=`<text x="${W/2}" y="${H-3}" text-anchor="middle" ${F}>raw (cuentas del ADC)</text>`;
   svg.innerHTML=s;
 }
 function updPh(){
@@ -672,8 +685,8 @@ function updPh(){
   const v=phCalc(raw,r7,r4);
   if(!isFinite(v)){$('#phout').firstChild.textContent='—';$('#ph100').textContent='RAW_PH4 debe ser distinto de RAW_PH7';return;}
   $('#phout').firstChild.textContent=(v/100).toFixed(2);
-  $('#ph100').textContent='pH·100 = '+v;
-  drawPlot(r7,r4,raw,v);
+  $('#ph100').textContent='pH·100 = '+v+((v<0||v>1400)?' · fuera de la escala 0–14':'');
+  drawPlot(raw,v);
 }
 ['#r7','#r4','#raw'].forEach(s=>$(s).oninput=updPh);updPh();
 
