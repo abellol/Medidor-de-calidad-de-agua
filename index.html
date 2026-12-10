@@ -36,7 +36,7 @@ nav .logo{font:700 .8rem var(--mono);color:var(--teal);letter-spacing:.14em;whit
 nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
 nav a.l{
-  display:block;padding:.3rem .65rem;border-radius:7px;font-size:.8rem;color:#9fb6c4;
+  display:block;padding:.3rem .5rem;border-radius:7px;font-size:.78rem;color:#9fb6c4;
   text-decoration:none;white-space:nowrap;transition:.15s;
 }
 nav a.l:hover{color:#fff}
@@ -138,47 +138,10 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 }
 .info b{color:var(--teal);font-family:var(--mono)}
 
-/* ---------- fsm ---------- */
-.fsm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:2.2rem}
-.st{
-  background:var(--card);border-radius:10px;padding:.8rem .6rem;text-align:center;
-  border:2px solid transparent;transition:.2s;font:700 .85rem var(--head);position:relative;
-}
-.st small{display:block;font:400 .68rem var(--body);color:var(--muted);margin-top:.2rem}
-.st.done{opacity:.55}
-.st.now{background:var(--teal-d);color:#fff;border-color:var(--teal);transform:scale(1.05);box-shadow:0 8px 22px rgba(14,107,126,.4);opacity:1}
-.st.now small{color:#cdeff5}
-.sim-panel{margin-top:1.4rem;display:grid;grid-template-columns:1.1fr 1fr;gap:1rem}
-.box-dark{background:var(--navy);color:#cfe3ec;border-radius:12px;padding:1rem 1.2rem}
-.box-dark h3{font-size:.85rem;font-family:var(--mono);color:var(--teal);margin-bottom:.5rem;letter-spacing:.1em}
-.light .box-dark .btn{border-color:var(--teal);color:var(--teal)}
-.light .box-dark .btn:hover{background:var(--teal);color:var(--navy)}
-.light .box-dark .btn.solid{background:var(--teal);color:var(--navy)}
-.light .box-dark .btn.solid:hover{background:var(--teal-l)}
-.light .term+p+.btn,.light #sendM{background:var(--teal-d);color:#fff}
-.log{font:.76rem/1.6 var(--mono);height:150px;overflow:auto;white-space:pre-wrap}
-.log .t{color:var(--teal)}
-@media(min-width:800px){
-  .fsm-grid{grid-template-columns:repeat(5,1fr)}
-  #s-CALC{grid-column:5;grid-row:2}
-  #s-LCD{grid-column:4;grid-row:2}
-  #s-BT{grid-column:3;grid-row:2}
-  #s-PERIOD{grid-column:2;grid-row:2}
-}
-.st.big{background:#d0e3e8}
-
 /* ---------- i2c ---------- */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
 .stat b{display:block;font:700 2rem var(--head);color:var(--teal-d)}
 .stat span{font-size:.78rem;color:var(--muted)}
-.code{
-  background:var(--navy);color:#e3f0f5;border-radius:12px;padding:1.2rem 1.4rem;font:.85rem/1.8 var(--mono);
-  overflow-x:auto;white-space:pre;
-}
-.code .c{color:var(--teal)}
-.timing{margin-top:1.4rem;background:var(--card);border-radius:12px;padding:1rem 1.2rem;font-size:.9rem}
-.timing code{font-family:var(--mono);color:var(--teal-d);font-weight:600}
-.timing input{width:80px;font:inherit;padding:.2rem .4rem;border:1px solid #9bb3bd;border-radius:6px}
 
 /* ---------- ph ---------- */
 .formula{
@@ -207,6 +170,44 @@ svg.plot{width:100%;height:auto;background:#fff;border-radius:10px;margin-top:.6
 .term .p{color:var(--teal)}
 .out-title{font:600 .85rem var(--head);margin-bottom:.6rem}
 
+
+/* ---------- flechas arquitectura ---------- */
+.ar{display:flex;justify-content:center;align-items:center;height:28px}
+.ar svg{width:12px;height:28px;stroke:var(--teal-d);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ar.sp svg{visibility:hidden}
+/* ---------- diagramas svg ---------- */
+.flowwrap{overflow-x:auto;margin-top:2rem}
+.flowwrap svg{display:block;width:100%;min-width:720px;height:auto}
+.flowwrap text{font-family:var(--head)}
+/* ---------- espacios para imágenes / video ---------- */
+.ph{
+  border:2px dashed #8aa4b1;border-radius:14px;display:grid;place-content:center;justify-items:center;
+  text-align:center;color:var(--muted);background:rgba(14,107,126,.05);padding:1rem;font-size:.9rem;
+}
+.ph svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.4rem}
+.ph small{display:block;font-size:.74rem;opacity:.75;margin-top:.2rem}
+.ph.wide{height:clamp(150px,22vw,230px);margin-top:2rem}
+.ph.r43{aspect-ratio:4/3}
+.ph.r169{aspect-ratio:16/9}
+.dark .ph{border-color:rgba(63,199,216,.45);color:#9fb6c4;background:rgba(255,255,255,.04)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.8rem}
+figure{margin:0}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.dark figcaption{color:#9fb6c4}
+.sub-h{font:600 1rem var(--head);margin:2.4rem 0 .2rem}
+/* ---------- objetivos ---------- */
+.goal{background:var(--navy);color:#fff;border-radius:16px;padding:1.6rem 1.7rem}
+.goal span{font:600 .7rem var(--mono);letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+.goal p{margin-top:.6rem;font:500 1.15rem/1.5 var(--head)}
+.olist{list-style:none;margin:0;padding:0;counter-reset:o}
+.olist li{counter-increment:o;display:flex;gap:1rem;padding:.85rem 0;border-bottom:1px solid #d3e0e4}
+.olist li::before{content:"0" counter(o);font:700 1.3rem var(--head);color:var(--teal-d)}
+.olist h3{font-size:.98rem;margin-bottom:.15rem}
+.olist p{font-size:.88rem;color:#3d5563}
+.take li p{font-size:1rem}
+.take.plain{max-width:none}
+.concl{max-width:720px;color:#cfe3ec;font-size:1.05rem;margin-top:1.6rem}
+
 /* ---------- cierre ---------- */
 .take{list-style:none;padding:0;margin:2.2rem 0 3rem;max-width:640px}
 .take li{display:flex;gap:1.2rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:1rem}
@@ -220,12 +221,12 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.drop,.drop .wave{animation:none}html{scroll-behavior:auto}}
 
 @media(max-width:820px){
-  #inicio .wrap,.split,.calc,.sim-panel{grid-template-columns:1fr}
+  #inicio .wrap,.split,.calc{grid-template-columns:1fr}
   .drop{width:180px}
   .arch{grid-template-columns:1fr 1fr}
   .node.wide3{grid-column:1/-1}
   nav ul{display:none}
-  .links{display:none}
+  .ar{display:none}
 }
 @media print{nav,#bar{display:none}section{break-inside:avoid;padding:2rem 0}.rv{opacity:1;transform:none}}
 </style>
@@ -236,6 +237,7 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
   <div class="wrap">
     <a class="logo" href="#inicio">ED·I · UNAL</a>
     <ul id="menu">
+      <li><a class="l" href="#objetivos">Objetivos</a></li>
       <li><a class="l" href="#problema">Problema</a></li>
       <li><a class="l" href="#sistema">Sistema</a></li>
       <li><a class="l" href="#criterio">Criterio</a></li>
@@ -245,7 +247,9 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
       <li><a class="l" href="#i2c">I2C</a></li>
       <li><a class="l" href="#ph">pH</a></li>
       <li><a class="l" href="#salidas">Salidas</a></li>
-      <li><a class="l" href="#cierre">Cierre</a></li>
+      <li><a class="l" href="#resultados">Resultados</a></li>
+      <li><a class="l" href="#mejoras">Mejoras</a></li>
+      <li><a class="l" href="#conclusiones">Conclusiones</a></li>
     </ul>
   </div>
 </nav>
@@ -269,6 +273,25 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
       <path class="wave" d="M40 168 q15 -12 30 0 t30 0 t30 0 t30 0" fill="none" stroke="#3fc7d8" stroke-width="2.4" stroke-linecap="round"/>
       <path class="wave" d="M52 186 q12 -9 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#3fc7d8" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
     </svg>
+  </div>
+</section>
+
+<!-- 1b · OBJETIVOS -->
+<section id="objetivos" class="light">
+  <div class="wrap">
+    <span class="eyebrow rv">Objetivos</span>
+    <h2 class="rv">Objetivos del proyecto</h2>
+    <div class="split" style="align-items:start">
+      <div class="goal rv">
+        <span>Objetivo general</span>
+        <p>Texto de prueba: escribe aquí el objetivo general del proyecto. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+      <ol class="olist rv">
+        <li><div><h3>Objetivo específico 1</h3><p>Texto de prueba. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></li>
+        <li><div><h3>Objetivo específico 2</h3><p>Texto de prueba. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></div></li>
+        <li><div><h3>Objetivo específico 3</h3><p>Texto de prueba. Duis aute irure dolor in reprehenderit in voluptate velit esse.</p></div></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -353,6 +376,15 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
       <div class="card hover-up rv"><span class="tag">I2C 0x27</span><h3>LCD 16×2</h3><p>HD44780 con adaptador PCF8574</p></div>
       <div class="card hover-up rv"><span class="tag">UART</span><h3>HC-06</h3><p>Bluetooth · 9600 baudios, 8N1</p></div>
     </div>
+    <!-- FOTO DE LOS COMPONENTES: reemplaza el div .ph por <img src="componentes.jpg" alt="Componentes del medidor" style="width:100%;border-radius:14px"> -->
+    <figure class="rv">
+      <div class="ph wide">
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+        Espacio para la foto de los componentes
+        <small>Reemplázalo por tu imagen</small></div>
+      </div>
+      <figcaption>Componentes utilizados en el prototipo.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -363,17 +395,20 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
     <h2 class="wide rv">Una FSM coordina; dos drivers comparten el bus I2C</h2>
     <p class="sub rv">Haz clic en un módulo para ver qué hace.</p>
     <div class="arch rv" id="arch">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dbl" viewBox="0 0 12 28"><path d="M6 4V24M2 8L6 3L10 8M2 20L6 25L10 20"/></symbol></svg>
       <div class="node fsm sel" data-k="fsm">wq_fsm · FSM general</div>
-      <div class="links">↕ ↕ ↕ ↕</div>
+      <div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div>
       <div class="node" data-k="ads">ads1115_ctrl<small>driver del ADC</small></div>
       <div class="node" data-k="phc">ph_calc<small>cuentas → pH × 100</small></div>
       <div class="node" data-k="lcd">lcd_ctrl<small>+ lcd_formatter</small></div>
       <div class="node" data-k="bt">bluetooth_ctrl<small>línea de 33 bytes</small></div>
+      <div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar sp"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div>
       <div class="node wide3" data-k="i2c">i2c_master<small>un solo maestro · comandos de ambos drivers combinados con OR</small></div>
       <div class="node" data-k="uart">uart_tx / uart_rx<small>8N1 · 9600 baudios</small></div>
-      <div class="links">↕ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↕ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↕</div>
+      <div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar sp"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div><div class="ar"><svg viewBox="0 0 12 28"><use href="#dbl"/></svg></div>
       <div class="node dash">ADS1115<small>0x48</small></div>
-      <div class="node dash" style="grid-column:3">LCD 16×2<small>0x27</small></div>
+      <div class="ar sp"></div>
+      <div class="node dash">LCD 16×2<small>0x27</small></div>
       <div class="node dash">HC-06<small>Bluetooth</small></div>
     </div>
     <div class="info" id="info"></div>
@@ -385,21 +420,7 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
   <div class="wrap">
     <span class="eyebrow rv">Procedimiento</span>
     <h2 class="rv">Procedimiento secuencial</h2>
-    <div class="fsm-grid rv" id="fsm"></div>
-    <div class="sim-panel rv">
-      <div class="box-dark">
-        <h3>ESTADO ACTUAL</h3>
-        <p id="stdesc" style="font-size:.95rem;min-height:3em"></p>
-        <div class="row" style="margin-top:.9rem">
-          <button class="btn sm solid" id="fnext">Siguiente estado</button>
-          <button class="btn sm" id="fauto">▶ Auto</button>
-          <button class="btn sm" id="fm" title="Simula recibir «M» por Bluetooth">Enviar «M»</button>
-          <button class="btn sm" id="frst">Reiniciar</button>
-        </div>
-        <p class="note" style="color:#7f98a8">El tiempo real de espera se acelera en la simulación. «M» interrumpe el estado PERIOD.</p>
-      </div>
-      <div class="box-dark"><h3>BITÁCORA</h3><div class="log" id="flog"></div></div>
-    </div>
+    <div class="flowwrap rv"><svg viewBox="0 0 910 330" role="img" aria-label="Diagrama de estados: BOOT, MEAS, SETTLE, ADC, TURB, CALC, LCD, BT, PERIOD y regreso a MEAS"><defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8z" fill="#0e6b7e"/></marker></defs><rect x="0" y="30" width="150" height="70" rx="10" fill="#e4edef"/><text x="75" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">BOOT</text><text x="75" y="82" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">espera 100 ms</text><rect x="190" y="30" width="150" height="70" rx="10" fill="#e4edef"/><text x="265" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">MEAS</text><text x="265" y="82" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">ADS: iniciar</text><rect x="380" y="30" width="150" height="70" rx="10" fill="#e4edef"/><text x="455" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">SETTLE</text><text x="455" y="82" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">espera 500 ms</text><rect x="570" y="30" width="150" height="70" rx="10" fill="#e4edef"/><text x="645" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">ADC</text><text x="645" y="82" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">ADS: leer</text><rect x="760" y="30" width="150" height="70" rx="10" fill="#e4edef"/><text x="835" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">TURB</text><text x="835" y="82" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">guarda turbidez</text><line x1="152" y1="65" x2="186" y2="65" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="342" y1="65" x2="376" y2="65" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="532" y1="65" x2="566" y2="65" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="722" y1="65" x2="756" y2="65" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="835" y1="102" x2="835" y2="226" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><rect x="190" y="230" width="150" height="70" rx="10" fill="#0e6b7e"/><text x="265" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">PERIOD</text><text x="265" y="282" text-anchor="middle" font-size="12" fill="#cdeff5" style="font-family:Inter,sans-serif">espera 5 s</text><rect x="380" y="230" width="150" height="70" rx="10" fill="#e4edef"/><text x="455" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">BT</text><text x="455" y="282" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">envía la línea</text><rect x="570" y="230" width="150" height="70" rx="10" fill="#e4edef"/><text x="645" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">LCD</text><text x="645" y="282" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">refresca texto</text><rect x="760" y="230" width="150" height="70" rx="10" fill="#e4edef"/><text x="835" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">CALC</text><text x="835" y="282" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:Inter,sans-serif">guarda pH × 100</text><line x1="758" y1="265" x2="726" y2="265" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="568" y1="265" x2="536" y2="265" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="378" y1="265" x2="346" y2="265" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><line x1="265" y1="228" x2="265" y2="102" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah)"/><text x="280" y="172" font-size="13" fill="#0e6b7e" style="font-family:Inter,sans-serif">5 s agotados o «M» recibida</text></svg></div>
   </div>
 </section>
 
@@ -408,25 +429,30 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
   <div class="wrap">
     <span class="eyebrow rv">Bus I2C</span>
     <h2 class="wide rv">Un solo maestro I2C para el ADC y el LCD</h2>
-    <div class="split" style="align-items:start">
-      <div class="stats rv" style="grid-template-columns:1fr;margin-top:0">
-        <div class="stat"><b>100 kHz</b><span>velocidad del reloj SCL</span></div>
-        <div class="stat"><b>4 fases</b><span>por bit, de 125 ciclos de reloj cada una</span></div>
-        <div class="stat"><b>2 esclavos</b><span>ADS1115 (0x48) y LCD (0x27)</span></div>
-      </div>
-      <div class="code rv"><span class="c">// open-drain: soltar o bajar</span>
-assign sda = sda_o ? 1'bz : 1'b0;
-
-<span class="c">// comandos de ambos drivers</span>
-cmd_valid = a_valid | l_valid;
-tx_data   = a_data  | l_data;</div>
+    <div class="stats rv">
+      <div class="stat"><b>100 kHz</b><span>velocidad del reloj SCL</span></div>
+      <div class="stat"><b>4 fases</b><span>por bit, de 125 ciclos de reloj cada una</span></div>
+      <div class="stat"><b>2 esclavos</b><span>ADS1115 (0x48) y LCD (0x27)</span></div>
     </div>
-    <div class="timing rv">
-      Comprobación: con reloj de
-      <input type="number" id="fclk" value="50" min="1"> MHz y
-      <input type="number" id="cyc" value="125" min="1"> ciclos por fase →
-      <code id="tres"></code>
-    </div>
+    <div class="flowwrap rv"><svg viewBox="0 0 820 190" role="img" aria-label="Un maestro I2C conectado a dos esclavos por SCL y SDA">
+      <defs><marker id="ah2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8z" fill="#0e6b7e"/></marker></defs>
+      <rect x="10" y="60" width="190" height="70" rx="10" fill="#0e6b7e"/>
+      <text x="105" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">i2c_master</text>
+      <text x="105" y="112" text-anchor="middle" font-size="12" fill="#cdeff5" style="font-family:Inter,sans-serif">dentro de la FPGA · 100 kHz</text>
+      <line x1="200" y1="85" x2="560" y2="85" stroke="#0e6b7e" stroke-width="2.4"/>
+      <line x1="200" y1="105" x2="560" y2="105" stroke="#0e6b7e" stroke-width="2.4"/>
+      <text x="380" y="76" text-anchor="middle" font-size="12" fill="#0e6b7e" style="font-family:JetBrains Mono,monospace">SCL</text>
+      <text x="380" y="127" text-anchor="middle" font-size="12" fill="#0e6b7e" style="font-family:JetBrains Mono,monospace">SDA</text>
+      <line x1="560" y1="45" x2="560" y2="145" stroke="#0e6b7e" stroke-width="3"/>
+      <line x1="560" y1="45" x2="610" y2="45" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah2)"/>
+      <line x1="560" y1="145" x2="610" y2="145" stroke="#0e6b7e" stroke-width="2.2" marker-end="url(#ah2)"/>
+      <rect x="612" y="10" width="190" height="70" rx="10" fill="#e4edef"/>
+      <text x="707" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">ADS1115</text>
+      <text x="707" y="62" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:JetBrains Mono,monospace">0x48</text>
+      <rect x="612" y="110" width="190" height="70" rx="10" fill="#e4edef"/>
+      <text x="707" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="#10222e">LCD 16×2</text>
+      <text x="707" y="162" text-anchor="middle" font-size="12" fill="#5c7480" style="font-family:JetBrains Mono,monospace">0x27</text>
+    </svg></div>
   </div>
 </section>
 
@@ -484,14 +510,56 @@ tx_data   = a_data  | l_data;</div>
   </div>
 </section>
 
-<!-- 11 · CIERRE -->
-<section id="cierre" class="dark">
+<!-- 11 · RESULTADOS -->
+<section id="resultados" class="dark">
   <div class="wrap">
-    <h2 class="rv">Lo que nos llevamos</h2>
-    <ul class="take">
-      <li class="rv"><i>01</i> Drivers genéricos y específicos: cada módulo hace una sola cosa</li>
-      <li class="rv"><i>02</i> Un bus I2C compartido para 2 periféricos</li>
-      <li class="rv"><i>03</i> Claridad para un flujo de trabajo en un proyecto de aplicación</li>
+    <span class="eyebrow rv">Resultados</span>
+    <h2 class="rv">Resultados del prototipo</h2>
+    <p class="lead rv">Texto de prueba: describe aquí lo que se obtuvo al probar el medidor con muestras de agua.</p>
+
+    <!-- IMÁGENES: reemplaza cada div .ph por <img src="foto1.jpg" alt="Descripción" style="width:100%;border-radius:14px"> -->
+    <div class="gal">
+      <figure class="rv"><div class="ph r43"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto 1<small>Reemplázala por tu imagen</small></div></div><figcaption>Descripción de la foto 1.</figcaption></figure>
+      <figure class="rv"><div class="ph r43"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto 2<small>Reemplázala por tu imagen</small></div></div><figcaption>Descripción de la foto 2.</figcaption></figure>
+      <figure class="rv"><div class="ph r43"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto 3<small>Reemplázala por tu imagen</small></div></div><figcaption>Descripción de la foto 3.</figcaption></figure>
+    </div>
+
+    <h3 class="sub-h rv">Video del funcionamiento</h3>
+    <!-- VIDEO: reemplaza el div .ph por:
+         <video controls style="width:100%;border-radius:14px" src="demo.mp4"></video>
+         o, si está en YouTube:
+         <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube.com/embed/ID_DEL_VIDEO" allowfullscreen></iframe> -->
+    <figure class="rv" style="max-width:820px">
+      <div class="ph r169"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Espacio para el video del funcionamiento<small>Sube el archivo al repositorio o usa un enlace de YouTube</small></div></div>
+      <figcaption>Demostración del medidor en funcionamiento.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 12 · MEJORAS -->
+<section id="mejoras" class="light">
+  <div class="wrap">
+    <span class="eyebrow rv">Mejoras</span>
+    <h2 class="rv">Posibilidades de mejora</h2>
+    <div class="cards c4">
+      <div class="card hover-up rv"><span class="tag">Mejora 01</span><h3>Título de la mejora</h3><p>Texto de prueba. Describe aquí una mejora posible para el proyecto.</p></div>
+      <div class="card hover-up rv"><span class="tag">Mejora 02</span><h3>Título de la mejora</h3><p>Texto de prueba. Describe aquí una mejora posible para el proyecto.</p></div>
+      <div class="card hover-up rv"><span class="tag">Mejora 03</span><h3>Título de la mejora</h3><p>Texto de prueba. Describe aquí una mejora posible para el proyecto.</p></div>
+      <div class="card hover-up rv"><span class="tag">Mejora 04</span><h3>Título de la mejora</h3><p>Texto de prueba. Describe aquí una mejora posible para el proyecto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · CONCLUSIONES -->
+<section id="conclusiones" class="dark">
+  <div class="wrap">
+    <span class="eyebrow rv">Cierre</span>
+    <h2 class="rv">Conclusiones</h2>
+    <p class="concl rv">Texto de prueba: resume aquí el resultado general del proyecto y si se cumplieron los objetivos planteados. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <ul class="take" style="margin-bottom:3rem">
+      <li class="rv"><i>01</i><p>Conclusión 1: texto de prueba, reemplázalo por tu conclusión.</p></li>
+      <li class="rv"><i>02</i><p>Conclusión 2: texto de prueba, reemplázalo por tu conclusión.</p></li>
+      <li class="rv"><i>03</i><p>Conclusión 3: texto de prueba, reemplázalo por tu conclusión.</p></li>
     </ul>
     <div class="q rv">¿Preguntas?</div>
   </div>
@@ -509,7 +577,11 @@ addEventListener('scroll',()=>{
 },{passive:true});
 const links=$$('#menu a');
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));
+  if(e.isIntersecting) links.forEach(l=>{
+      const on=l.getAttribute('href')==='#'+e.target.id;
+      l.classList.toggle('on',on);
+      if(on){const u=l.parentElement.parentElement;u.scrollTo({left:l.offsetLeft-u.clientWidth/2+l.clientWidth/2,behavior:'smooth'});}
+    });
 }),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>secIO.observe(s));
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{
@@ -567,61 +639,6 @@ function showNode(k){
 }
 $$('#arch .node[data-k]').forEach(n=>n.onclick=()=>showNode(n.dataset.k));
 showNode('fsm');
-
-/* FSM */
-const ST=[
- ['BOOT','espera 100 ms','Espera 100 ms para que los periféricos terminen de arrancar.'],
- ['MEAS','ADS: iniciar','Ordena al ADS1115 iniciar una conversión.'],
- ['SETTLE','espera 500 ms','Espera 500 ms a que la conversión se estabilice.'],
- ['ADC','ADS: leer','Lee el resultado de 16 bits del ADS1115.'],
- ['TURB','guarda turbidez','Guarda el valor digital del sensor de turbidez (clara/turbia).'],
- ['CALC','guarda pH × 100','ph_calc convierte las cuentas en pH × 100 y lo guarda.'],
- ['LCD','refresca texto','lcd_ctrl refresca el texto de la pantalla.'],
- ['BT','envía la línea','bluetooth_ctrl envía la línea de 33 bytes.'],
- ['PERIOD','espera 5 s','Espera 5 s. Termina el tiempo o llega una «M» por Bluetooth y se mide de nuevo.']
-];
-const fg=$('#fsm');
-ST.forEach(s=>{const d=document.createElement('div');d.className='st'+(s[0]==='PERIOD'?' big':'');d.id='s-'+s[0];
-  d.innerHTML=s[0]+'<small>'+s[1]+'</small>';fg.appendChild(d);});
-let cur=0,ftimer=null,fph=7.12,fturb=false;
-function flog(t){const l=$('#flog');l.innerHTML+='<span class="t">['+ST[cur][0]+']</span> '+t+'\n';l.scrollTop=l.scrollHeight;}
-function drawF(){
-  ST.forEach((s,i)=>{const e=$('#s-'+s[0]);e.classList.toggle('now',i===cur);e.classList.toggle('done',i<cur);});
-  $('#stdesc').textContent=ST[cur][0]+': '+ST[cur][2];
-}
-function enter(i){
-  cur=i;drawF();
-  const n=ST[i][0];
-  if(n==='MEAS')flog('Se inicia una nueva conversión.');
-  else if(n==='TURB'){fturb=Math.random()<.2;flog('Turbidez = '+(fturb?'SI':'NO'));}
-  else if(n==='ADC'){fph=+(6+Math.random()*2.5).toFixed(2);flog('Lectura del ADC lista.');}
-  else if(n==='CALC')flog('pH·100 = '+Math.round(fph*100));
-  else if(n==='LCD')flog(lcdFix(fph,fturb).replace('\n',' | '));
-  else if(n==='BT')flog(btLine(fph,fturb));
-  else flog(ST[i][1]+'.');
-}
-function nextF(){enter((cur+1)%ST.length);}
-$('#fnext').onclick=nextF;
-$('#frst').onclick=()=>{clearInterval(ftimer);ftimer=null;$('#fauto').textContent='▶ Auto';$('#flog').innerHTML='';enter(0);};
-$('#fauto').onclick=()=>{
-  if(ftimer){clearInterval(ftimer);ftimer=null;$('#fauto').textContent='▶ Auto';return;}
-  $('#fauto').textContent='⏸ Pausa';ftimer=setInterval(nextF,1100);
-};
-$('#fm').onclick=()=>{
-  if(ST[cur][0]==='PERIOD'){flog('Llegó «M»: se mide de inmediato.');enter(1);}
-  else flog('«M» recibida, pero solo se atiende en PERIOD.');
-};
-enter(0);
-
-/* I2C */
-function tim(){
-  const f=+$('#fclk').value,c=+$('#cyc').value;
-  if(!(f>0&&c>0)){$('#tres').textContent='—';return;}
-  const ph=c/f; // µs por fase (f en MHz)
-  const bit=ph*4, khz=1000/bit;
-  $('#tres').textContent=ph.toFixed(2)+' µs/fase × 4 = '+bit.toFixed(2)+' µs/bit → '+khz.toFixed(1)+' kHz';
-}
-$('#fclk').oninput=tim;$('#cyc').oninput=tim;tim();
 
 /* pH */
 function phCalc(raw,r7,r4){
