@@ -294,7 +294,7 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
       </div>
       <ol class="olist rv">
         <li><div><h3>Adquirir las señales</h3><p>Leer la sonda de pH con el ADC ADS1115 por I2C y capturar la salida digital del sensor de turbidez.</p></div></li>
-        <li><div><h3>Calcular y decidir en hardware</h3><p>Convertir las cuentas del ADC a pH con una calibración de dos puntos y compararlas con el criterio de potabilidad (pH entre 6.5 y 9, turbidez menor a 2 NTU).</p></div></li>
+        <li><div><h3>Calcular y decidir en hardware</h3><p>Obtener el valor de pH a partir de la lectura de la sonda, mediante una calibración de dos puntos, y determinar si el agua es potable según el criterio de pH entre 6.5 y 9 y turbidez menor a 2 NTU.</p></div></li>
         <li><div><h3>Reportar y coordinar</h3><p>Mostrar cada medición en un LCD 16×2, enviarla por Bluetooth con el HC-06 y coordinar todos los módulos con una FSM descrita en Verilog.</p></div></li>
       </ol>
     </div>
@@ -538,8 +538,8 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
     <h2 class="rv">Posibilidades de mejora</h2>
     <div class="cards c4">
       <div class="card hover-up rv"><span class="tag">Mejora 01</span><h3>Turbidez en NTU</h3><p>El sensor actual solo indica agua clara o turbia. Leer su salida analógica en un canal libre del ADS1115 daría un valor en NTU para compararlo directamente con el límite de 2 NTU.</p></div>
-      <div class="card hover-up rv"><span class="tag">Mejora 02</span><h3>Compensación de temperatura</h3><p>La respuesta de la sonda de pH cambia con la temperatura. Un sensor como el DS18B20 permitiría corregir la lectura y hacerla más exacta.</p></div>
-      <div class="card hover-up rv"><span class="tag">Mejora 03</span><h3>Calibración sin recompilar</h3><p>Hoy RAW_PH7 y RAW_PH4 son parámetros fijos del diseño. Capturarlos con un botón o con un comando por Bluetooth permitiría recalibrar la sonda sin volver a sintetizar.</p></div>
+      <div class="card hover-up rv"><span class="tag">Mejora 02</span><h3>Calibración más exacta</h3><p>Calibrar con tres soluciones buffer (por ejemplo 4.01, 6.86 y 9.18) en lugar de dos, promediar varias lecturas por punto y compensar la temperatura. Así la referencia contra la que se compara cada medición sería más confiable.</p></div>
+      <div class="card hover-up rv"><span class="tag">Mejora 03</span><h3>Más compacto y portátil</h3><p>Integrar los sensores y la electrónica en una sola carcasa, con una placa propia en lugar de la tarjeta de desarrollo y alimentación por batería, para llevar el medidor a campo y usarlo en distintos lugares.</p></div>
       <div class="card hover-up rv"><span class="tag">Mejora 04</span><h3>Más parámetros y registro</h3><p>Agregar sensores de conductividad (TDS) u oxígeno disuelto, y un reloj de tiempo real con memoria para guardar cada medición con fecha y hora.</p></div>
     </div>
   </div>
@@ -554,7 +554,7 @@ footer{background:#0a1824;color:#7f98a8;padding:1.6rem 0;font-size:.82rem;text-a
     <ul class="take" style="margin-bottom:0">
       <li class="rv"><i>01</i><p>Separar el diseño en una FSM general y drivers con handshake start/done nos permitió probar cada módulo por aparte y facilitó integrar el ADC, el LCD y el Bluetooth.</p></li>
       <li class="rv"><i>02</i><p>Un solo maestro I2C basta para el ADS1115 y el LCD, porque la FSM garantiza que solo un driver usa el bus a la vez; esto ahorra lógica y pines.</p></li>
-      <li class="rv"><i>03</i><p>La calibración de dos puntos es indispensable: sin ella las cuentas del ADC no corresponden a un pH real, y como la sonda se desajusta con el tiempo hay que repetirla periódicamente.</p></li>
+      <li class="rv"><i>03</i><p>El prototipo funciona en el banco de trabajo, pero no es tan portátil como planteamos: los sensores están en una base aparte de la caja de control y dependen de cables largos y de alimentación externa. Concluimos que se puede hacer mucho más compacto.</p></li>
     </ul>
   </div>
 </section>
