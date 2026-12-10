@@ -2,7 +2,7 @@
 
 Proyecto final de **Electrónica Digital I** · Universidad Nacional de Colombia.
 
-Sistema implementado en una **FPGA Cyclone IV** que mide la calidad del agua mediante dos parametros (**pH** y **turbidez**), decide si es potable según la norma colombiana y reporta el resultado em tiempo real.
+Sistema implementado en una **FPGA Cyclone IV** que mide la calidad del agua mediante dos parametros (**pH** y **turbidez**), decide si es potable según la norma colombiana y reporta el resultado en tiempo real.
 
 ## Visita el sitio del proyecto
 
